@@ -580,3 +580,6 @@ endif
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/malachite/malachite-vendor.mk)
+
+# malachite extras
+$(call inherit-product-if-exists, vendor/malachite-extras/malachite-extras.mk)
