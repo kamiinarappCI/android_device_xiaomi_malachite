@@ -261,3 +261,7 @@ BOARD_AVB_ODM_DLKM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 
 # Inherit the proprietary files
 include vendor/xiaomi/malachite/BoardConfigVendor.mk
+
+# malachite extras
+-include vendor/malachite-extras/BoardConfigExtras.mk
+
