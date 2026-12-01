@@ -35,7 +35,8 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 MISTOS_MAINTAINER := kamiinarappCI
 
 # Enable GMS
-WITH_GMS := false
+WITH_GMS := true
+TARGET_USES_MINI_GAPPS := true
 
 # Enable UI enhancements
 TARGET_ENABLE_BLUR := true
