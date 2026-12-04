@@ -17,7 +17,7 @@ $(call inherit-product, device/xiaomi/malachite/device.mk)
 $(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
 # crDroid keeps the lineage_ product prefix in its build tools.
-PRODUCT_NAME := custom_malachite
+PRODUCT_NAME := custom_Malachite
 PRODUCT_DEVICE := malachite
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi
