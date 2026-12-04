@@ -14,10 +14,10 @@ TARGET_FACE_UNLOCK_SUPPORTED := false
 $(call inherit-product, device/xiaomi/malachite/device.mk)
 
 # Inherit the common crDroid phone configuration.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
 # crDroid keeps the lineage_ product prefix in its build tools.
-PRODUCT_NAME := lineage_malachite
+PRODUCT_NAME := custom_malachite
 PRODUCT_DEVICE := malachite
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi
