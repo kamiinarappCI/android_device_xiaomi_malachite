@@ -35,4 +35,4 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 LINEAGE_MAINTAINER := kamiinarappCI
 
 # Enable GMS
-WITH_GMS := False
+WITH_GMS := true
