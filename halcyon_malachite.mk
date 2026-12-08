@@ -32,7 +32,10 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Set maintainer
-LINEAGE_MAINTAINER := kamiinarappCI
+HALCYON_MAINTAINER := kamiinarappCI
 
 # Enable GMS
 WITH_GMS := true
+
+# Halcyon
+IS_OFFICIAL := true
