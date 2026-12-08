@@ -35,7 +35,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 HALCYON_MAINTAINER := kamiinarappCI
 
 # Enable GMS
-WITH_GMS := true
+WITH_GMS := false
 
 # Halcyon
 IS_OFFICIAL := true
