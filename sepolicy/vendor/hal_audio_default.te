@@ -10,3 +10,8 @@ set_prop(hal_audio_default, vendor_mtk_audio_prop)
 
 # Allow audio hal to r&w /sys/class/smartpa/re25_calib
 allow hal_audio_default sysfs_re25_calib:file rw_file_perms;
+
+# USB audio offload: the HAL opens /dev/mtk_usb_offload and sends its ioctls
+# (AudioUSBOffload::openDriver), as stock allows mtk_hal_audio.
+type mtk_usb_offload_device, dev_type;
+allow hal_audio_default mtk_usb_offload_device:chr_file { ioctl read getattr lock open };

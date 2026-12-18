@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Global video apps for stock's video scene. Stock's built-in lists (thermal_groups.xml)
+     name the Chinese ones (Douyin, Bilibili, iQIYI ...); global phones get the rest from
+     Xiaomi's cloud, which we do not have. Apps that declare the game or video category
+     are matched too (SceneController.categoryGroup). -->
+<resources>
+    <string name="thermal_global_video" translatable="false">com.google.android.youtube,com.google.android.apps.youtube.kids,com.zhiliaoapp.musically,com.ss.android.ugc.trill,com.netflix.mediaclient,com.amazon.avod.thirdpartyclient,com.disney.disneyplus,tv.twitch.android.app,com.hbo.hbonow,com.wbd.stream,com.google.android.apps.youtube.unplugged,org.videolan.vlc,com.mxtech.videoplayer.ad</string>
+</resources>

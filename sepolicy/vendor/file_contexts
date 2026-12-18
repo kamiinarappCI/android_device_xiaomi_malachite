@@ -94,3 +94,6 @@
 /data/vendor/dolby(/.*)? u:object_r:vendor_data_file:s0
 /vendor/bin/vendor\.charger_backlight\.malachite u:object_r:charger_backlight_exec:s0
 /vendor/bin/hw/android\.hardware\.media\.c2-dolby-service u:object_r:mediacodec_exec:s0
+
+# USB audio offload
+/dev/mtk_usb_offload u:object_r:mtk_usb_offload_device:s0

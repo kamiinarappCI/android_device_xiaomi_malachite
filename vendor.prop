@@ -18,6 +18,9 @@ ro.vendor.audio.us.proximity_waitfornegative_feature=true
 ro.vendor.mtk_hifiaudio_support=1
 vendor.audio.usb.super_hifi=true
 vendor.audio.usb.iems.period_us=5000
+# USB audio and USB call audio through the audio DSP, as stock (vendor build.prop).
+persist.vendor.audio.usb.offload=true
+persist.vendor.speech.usb.offload=true
 
 # Dolby DAX and MiSound, as in stock's vendor build.prop. The misound.disable
 # property is read only by libmisoundfx, which nothing in this ROM loads; it does

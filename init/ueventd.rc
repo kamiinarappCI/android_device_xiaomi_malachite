@@ -249,3 +249,6 @@ subsystem mi_display
 
 # Charger
 /sys/class/power_supply/battery input_suspend 0660 system system
+
+# USB audio offload (the audio HAL is in group media), as stock init.mt6878.usb.rc
+/dev/mtk_usb_offload      0640   media      media

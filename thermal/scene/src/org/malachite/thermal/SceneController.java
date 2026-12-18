@@ -13,6 +13,8 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.PowerManager;
@@ -51,6 +53,8 @@ final class SceneController {
         "huanji", "demo",
     };
     private static final int[] GROUP_VALUES = {3, 6, 10, 7, 4, 5, 11, 13, 1, 14};
+    private static final int GROUP_GAME = 3;
+    private static final int GROUP_VIDEO = 13;
 
     /** Stock ScenarioConfig values for devices outside its NEW_DEVICES list. */
     private static final int SCONFIG_CAMERA = 12;
@@ -64,6 +68,8 @@ final class SceneController {
     private final Handler mHandler;
     private final ScenarioTree mTree;
     private final Map<String, Integer> mGroups = new HashMap<>();
+    /** Group from the app's declared category, for apps in no list (handler thread only). */
+    private final Map<String, Integer> mCategoryGroups = new HashMap<>();
     private final int[] mValues;
     private final int mForeground, mScreen, mCall;
     private int mWritten = -1;
@@ -87,6 +93,11 @@ final class SceneController {
             for (String pkg : context.getString(res).split(",")) {
                 if (!pkg.isEmpty()) mGroups.put(pkg.trim(), GROUP_VALUES[i]);
             }
+        }
+        // Stock's built-in lists are China-centric; stock global phones get the rest from
+        // Xiaomi's cloud. Add the big global video apps; stock's own entries win.
+        for (String pkg : context.getString(R.string.thermal_global_video).split(",")) {
+            if (!pkg.isEmpty()) mGroups.putIfAbsent(pkg.trim(), GROUP_VIDEO);
         }
 
         HandlerThread thread = new HandlerThread(TAG);
@@ -166,8 +177,25 @@ final class SceneController {
             Log.w(TAG, "Cannot read the foreground app", e);
         }
         Integer group = pkg != null ? mGroups.get(pkg) : null;
+        if (group == null && pkg != null) group = categoryGroup(pkg);
         set(mForeground, group != null ? group : NO_GROUP);
         apply();
+    }
+
+    /** Games and video apps that no list names, by the category they declare. */
+    private int categoryGroup(String pkg) {
+        Integer cached = mCategoryGroups.get(pkg);
+        if (cached != null) return cached;
+        int group = NO_GROUP;
+        try {
+            int category = mContext.getPackageManager().getApplicationInfo(pkg, 0).category;
+            if (category == ApplicationInfo.CATEGORY_GAME) group = GROUP_GAME;
+            else if (category == ApplicationInfo.CATEGORY_VIDEO) group = GROUP_VIDEO;
+        } catch (PackageManager.NameNotFoundException e) {
+            return NO_GROUP; // not cached: it may be installed later
+        }
+        mCategoryGroups.put(pkg, group);
+        return group;
     }
 
     private void set(int element, int value) {
