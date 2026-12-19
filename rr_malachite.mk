@@ -35,7 +35,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 RR_MAINTAINER := kamiinarappCI
 
 # Enable GMS
-WITH_GMS := False
+WITH_GMS := true
 
 # RR
 TARGET_FACE_UNLOCK_SUPPORTED := true
